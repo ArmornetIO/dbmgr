@@ -1,0 +1,2 @@
+# Keeps dbmgr/ui/dist present so `//go:embed all:dist` compiles on a
+# checkout that has not built the console from showcase's examples/dbmgr.
