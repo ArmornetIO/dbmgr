@@ -174,7 +174,7 @@ func (g *File) Write(dir string) (string, error) {
 		return "", fmt.Errorf("dbmgr: write %s: %w", p, err)
 	}
 	if _, err := f.WriteString(g.SQLFile); err != nil {
-		f.Close()
+		_ = f.Close()
 		return "", fmt.Errorf("dbmgr: write %s: %w", p, err)
 	}
 	return p, f.Close()
