@@ -407,12 +407,12 @@ func pgEnv(rawURL string) ([]string, error) {
 			env = append(env, "PGPASSWORD="+pw)
 		}
 	}
-	for param, name := range map[string]string{
-		"sslmode": "PGSSLMODE", "sslrootcert": "PGSSLROOTCERT", "sslcert": "PGSSLCERT",
-		"sslkey": "PGSSLKEY", "connect_timeout": "PGCONNECT_TIMEOUT",
+	for _, p := range []struct{ param, env string }{
+		{"sslmode", "PGSSLMODE"}, {"sslrootcert", "PGSSLROOTCERT"}, {"sslcert", "PGSSLCERT"},
+		{"sslkey", "PGSSLKEY"}, {"connect_timeout", "PGCONNECT_TIMEOUT"},
 	} {
-		if v := u.Query().Get(param); v != "" {
-			env = append(env, name+"="+v)
+		if v := u.Query().Get(p.param); v != "" {
+			env = append(env, p.env+"="+v)
 		}
 	}
 	slices.Sort(env)
